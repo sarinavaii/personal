@@ -61,6 +61,11 @@ before first paint by an inline script and stored in `localStorage`; colors live
 in `src/styles/variables.css`. Code blocks in articles intentionally keep their
 dark Shiki theme in both modes.
 
+## Design review
+
+Known design issues and the pending implementation backlog (copy, proof, page order,
+reading measure, accessibility): [DESIGN-REVIEW.md](./DESIGN-REVIEW.md).
+
 ## Deployment
 
 Any standard Next.js host works. The blog, project pages, sitemap, and Open Graph
