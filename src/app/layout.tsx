@@ -38,7 +38,10 @@ export function generateMetadata(): Metadata {
             template: `%s | ${siteName}`,
         },
         description,
-        keywords: translate("metadata.keywords").split(","),
+        keywords: translate("metadata.keywords")
+            .split(",")
+            .map((keyword) => keyword.trim())
+            .filter(Boolean),
         authors: [{ name: siteName, url: SITE_URL }],
         creator: siteName,
         publisher: siteName,

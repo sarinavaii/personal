@@ -4,10 +4,10 @@ import BlogTemplate from "@templates/BlogTemplate/BlogTemplate";
 import { pageMetadata } from "@lib/seo";
 
 export function generateMetadata(): Metadata {
-    const translate = t("home.blogs");
-    const metadata = t("metadata.pages");
+    const titles = t("metadata.titles");
+    const descriptions = t("metadata.pages");
 
-    return pageMetadata({ path: "/blog", title: translate("page-title"), description: metadata("blog") });
+    return pageMetadata({ path: "/blog", title: titles("blog"), description: descriptions("blog") });
 }
 
 export default function BlogPage() {

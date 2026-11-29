@@ -4,10 +4,10 @@ import ProjectsTemplate from "@templates/ProjectsTemplate/ProjectsTemplate";
 import { pageMetadata } from "@lib/seo";
 
 export function generateMetadata(): Metadata {
-    const translate = t("pages");
-    const metadata = t("metadata.pages");
+    const titles = t("metadata.titles");
+    const descriptions = t("metadata.pages");
 
-    return pageMetadata({ path: "/projects", title: translate("projects"), description: metadata("projects") });
+    return pageMetadata({ path: "/projects", title: titles("projects"), description: descriptions("projects") });
 }
 
 export default function ProjectsPage() {

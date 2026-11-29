@@ -10,7 +10,7 @@
         "projects": "Projects"
     },
     "about": {
-        "meta-description": "About Salar Sari Navaii — a senior front-end developer in Sari, Iran, with 40+ projects delivered across nationwide platforms, BI dashboards, and e-commerce products.",
+        "meta-description": "Salar Sari Navaii is a senior front-end developer in Sari, Iran — 40+ shipped projects across nationwide platforms, BI dashboards, and e-commerce.",
         "meta-keywords": [
             "Salar Sari Navaii",
             "senior front-end developer",
@@ -339,14 +339,20 @@
         ]
     },
     "metadata": {
-        "profession": "Senior Front-end Web Developer",
-        "description": "Senior front-end developer shipping fast, accessible web products — 40+ projects delivered.",
+        "profession": "Senior Front-End Developer",
+        "description": "Senior front-end developer building fast, accessible React and Next.js products. 40+ shipped projects across BI dashboards, e-commerce, and national platforms.",
         "personal-website": "Personal Website",
-        "keywords": "frontend developer,web development,React,Next.js,JavaScript,TypeScript",
+        "keywords": "senior front-end developer,React developer,Next.js developer,TypeScript,JavaScript,modern CSS,front-end architecture,data visualization,accessibility",
+        "titles": {
+            "about": "About, Experience & Recommendations",
+            "blog": "Articles on React, Next.js & CSS",
+            "contact": "Contact & Front-End Work Inquiries",
+            "projects": "Front-End Projects & Case Studies"
+        },
         "pages": {
-            "blog": "Articles on React, Next.js, CSS, and front-end performance by senior front-end developer Salar Sari Navaii.",
-            "projects": "40+ front-end projects delivered, including nationwide citizen platforms, private BI dashboards, and e-commerce builds. Seven public case studies.",
-            "contact": "Get in touch with Salar Sari Navaii about front-end development work, React/Next.js consulting, or collaboration."
+            "blog": "Hands-on notes on React, Next.js, modern CSS, and front-end performance from a senior front-end developer with 40+ shipped projects.",
+            "projects": "Seven public front-end case studies — customer portals, e-commerce, national public services, and executive BI dashboards — from 40+ shipped projects.",
+            "contact": "Start a conversation about front-end work — React and Next.js consulting, product delivery, or a quick question. Email, LinkedIn, or Telegram."
         }
     },
     "footer": {

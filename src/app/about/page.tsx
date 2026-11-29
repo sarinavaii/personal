@@ -6,12 +6,12 @@ import { JsonLd, breadcrumbSchema, graphSchema, profilePageSchema } from "@lib/s
 import { t } from "@lib/i18n";
 
 export function generateMetadata(): Metadata {
+    const titles = t("metadata.titles");
     const translate = t("about");
-    const pages = t("pages");
 
     return pageMetadata({
         path: "/about",
-        title: pages("about"),
+        title: titles("about"),
         description: translate("meta-description"),
         keywords: translate.raw<string[]>("meta-keywords"),
     });
