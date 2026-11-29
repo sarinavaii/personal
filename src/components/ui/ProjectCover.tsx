@@ -46,6 +46,12 @@ const THEMES: Record<ProjectId, CoverTheme> = {
         motif: "cross",
         mark: "M",
     },
+    "cyberno-club": {
+        background: "radial-gradient(120% 120% at 20% 0%, #103a35 0%, #0a1a1d 54%, #050808 100%)",
+        accent: "#41b9a2",
+        motif: "rings",
+        mark: "CC",
+    },
 };
 
 function Motif({ motif, accent }: { motif: MotifName; accent: string }) {

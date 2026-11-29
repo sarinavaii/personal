@@ -1,4 +1,4 @@
-export type ProjectId = "empire-club" | "deadinv" | "platin" | "bonyad-maskan" | "rasad" | "meymed";
+export type ProjectId = "empire-club" | "deadinv" | "platin" | "bonyad-maskan" | "rasad" | "meymed" | "cyberno-club";
 
 export type Project = {
     id: ProjectId;
@@ -72,5 +72,14 @@ export const PROJECTS: Project[] = [
             "/images/projects/meymed/meymed (2).webp",
             "/images/projects/meymed/meymed (3).webp",
         ],
+    },
+    {
+        id: "cyberno-club",
+        title: "Cyberno Customer Club",
+        category: "Customer portal",
+        description:
+            "Customer portal for Cyberno's cybersecurity products — a Persian, right-to-left account area covering registration and OTP sign-in, product serials, orders, support tickets, surveys, notifications, and documentation.",
+        website: "https://cc.cyberno.ir/",
+        gallery: [],
     },
 ];
