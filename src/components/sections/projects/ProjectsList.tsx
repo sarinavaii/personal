@@ -1,5 +1,5 @@
 import ProjectCard from "./ProjectCard";
-import { PROJECTS } from "@core/data/PROJECTS";
+import { PROJECTS, PROJECTS_NEWEST_FIRST } from "@core/data/PROJECTS";
 import { t } from "@lib/i18n";
 
 const ProjectsList = () => {
@@ -18,7 +18,7 @@ const ProjectsList = () => {
                 </div>
 
                 <div className="grid gap-5 md:grid-cols-2">
-                    {PROJECTS.map((project) => (
+                    {PROJECTS_NEWEST_FIRST.map((project) => (
                         <ProjectCard key={project.title} project={project} />
                     ))}
                 </div>

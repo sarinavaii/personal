@@ -83,3 +83,9 @@ export const PROJECTS: Project[] = [
         gallery: [],
     },
 ];
+
+/**
+ * Display order for every surface that lists projects: `PROJECTS` is stored
+ * oldest first so new work is appended, and the UI reads it newest first.
+ */
+export const PROJECTS_NEWEST_FIRST = [...PROJECTS].reverse();

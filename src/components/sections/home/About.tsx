@@ -79,7 +79,7 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                     <div
                         role="tablist"
                         aria-label={resolvedTitle}
-                        className="mt-8 inline-flex rounded-lg border border-border bg-surface p-1"
+                        className="mt-8 flex w-fit rounded-lg border border-border bg-surface p-1"
                     >
                         {tabs.map((item) => (
                             <button

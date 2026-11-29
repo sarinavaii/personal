@@ -3,10 +3,10 @@ import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
 
 import SectionHeading from "@ui/SectionHeading";
 import ProjectCover from "@ui/ProjectCover";
-import { PROJECTS } from "@core/data/PROJECTS";
+import { PROJECTS_NEWEST_FIRST } from "@core/data/PROJECTS";
 import { t } from "@lib/i18n";
 
-const FEATURED = PROJECTS.slice(0, 3);
+const FEATURED = PROJECTS_NEWEST_FIRST.slice(0, 3);
 
 const FeaturedWork = () => {
     const translate = t("home.work");
