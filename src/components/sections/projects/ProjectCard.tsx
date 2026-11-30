@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { IconArrowUpRight, IconPhoto, IconWorld } from "@tabler/icons-react";
+import { IconArrowUpRight, IconLock, IconPhoto, IconWorld } from "@tabler/icons-react";
 
 import type { Project } from "@core/data/PROJECTS";
 import ProjectCover from "@ui/ProjectCover";
@@ -46,29 +46,38 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-4">
                         <h2 className="text-lg font-semibold text-strong">{project.title}</h2>
-                        <Link
-                            href={project.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${translate("open-website")} — ${project.title}`}
-                            className="grid size-7 shrink-0 place-items-center rounded-md border border-border text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 hover:border-border-strong hover:text-foreground"
-                        >
-                            <IconArrowUpRight size={14} aria-hidden />
-                        </Link>
+                        {project.website ? (
+                            <Link
+                                href={project.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${translate("open-website")} — ${project.title}`}
+                                className="grid size-7 shrink-0 place-items-center rounded-md border border-border text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 hover:border-border-strong hover:text-foreground"
+                            >
+                                <IconArrowUpRight size={14} aria-hidden />
+                            </Link>
+                        ) : null}
                     </div>
 
                     <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
 
                     <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-4">
-                        <Link
-                            href={project.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
-                        >
-                            <IconWorld size={14} aria-hidden />
-                            {translate("live-website")}
-                        </Link>
+                        {project.website ? (
+                            <Link
+                                href={project.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground"
+                            >
+                                <IconWorld size={14} aria-hidden />
+                                {translate("live-website")}
+                            </Link>
+                        ) : (
+                            <span className="inline-flex items-center gap-1.5 text-xs text-faint">
+                                <IconLock size={14} aria-hidden />
+                                {translate("private")}
+                            </span>
+                        )}
                         {hasGallery ? (
                             <button
                                 type="button"

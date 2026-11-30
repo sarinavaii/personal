@@ -1,6 +1,6 @@
 import type { Project, ProjectId } from "@core/data/PROJECTS";
 
-type MotifName = "rings" | "planks" | "diamond" | "blocks" | "bars" | "cross";
+type MotifName = "rings" | "planks" | "diamond" | "blocks" | "bars" | "cross" | "arches" | "panel";
 
 type CoverTheme = {
     background: string;
@@ -45,6 +45,24 @@ const THEMES: Record<ProjectId, CoverTheme> = {
         accent: "#2dd4bf",
         motif: "cross",
         mark: "M",
+    },
+    "bordar-plus": {
+        background: "radial-gradient(120% 120% at 78% 0%, #10291f 0%, #0b1512 56%, #050807 100%)",
+        accent: "#c8a951",
+        motif: "blocks",
+        mark: "B+",
+    },
+    "eskan-iran": {
+        background: "radial-gradient(120% 120% at 76% 4%, #2b1a14 0%, #171010 56%, #0a0707 100%)",
+        accent: "#d97757",
+        motif: "arches",
+        mark: "EI",
+    },
+    mazpaper: {
+        background: "linear-gradient(135deg, #0f1317 0%, #161d23 52%, #090c0f 100%)",
+        accent: "#94a3b8",
+        motif: "panel",
+        mark: "MP",
     },
     "cyberno-club": {
         background: "radial-gradient(120% 120% at 20% 0%, #103a35 0%, #0a1a1d 54%, #050808 100%)",
@@ -154,11 +172,31 @@ function Motif({ motif, accent }: { motif: MotifName; accent: string }) {
                     <circle cx="52" cy="64" r="18" stroke="white" strokeOpacity="0.12" />
                 </svg>
             );
+        case "arches":
+            return (
+                <svg viewBox="0 0 200 200" fill="none" className="size-full">
+                    <path d="M34 166v-62a66 66 0 0 1 132 0v62" stroke="white" strokeOpacity="0.07" />
+                    <path d="M56 166v-56a44 44 0 0 1 88 0v56" stroke="white" strokeOpacity="0.1" />
+                    <path d="M78 166v-52a22 22 0 0 1 44 0v52" stroke={accent} strokeOpacity="0.7" strokeWidth="1.5" />
+                    <circle cx="100" cy="150" r="4" fill={accent} />
+                </svg>
+            );
+        case "panel":
+            return (
+                <svg viewBox="0 0 200 200" fill="none" className="size-full">
+                    <rect x="30" y="44" width="140" height="112" rx="10" stroke="white" strokeOpacity="0.1" />
+                    <path d="M30 68h140" stroke="white" strokeOpacity="0.12" />
+                    <rect x="44" y="82" width="64" height="10" rx="3" fill="white" fillOpacity="0.12" />
+                    <rect x="44" y="102" width="88" height="10" rx="3" fill="white" fillOpacity="0.08" />
+                    <rect x="44" y="122" width="48" height="10" rx="3" fill={accent} fillOpacity="0.8" />
+                    <rect x="128" y="82" width="28" height="50" rx="4" fill={accent} fillOpacity="0.14" />
+                </svg>
+            );
     }
 }
 
-function domainOf(url: string) {
-    return new URL(url).host.replace(/^www\./, "");
+function sourceOf(project: Project) {
+    return project.website ? new URL(project.website).host.replace(/^www\./, "") : "internal system";
 }
 
 export default function ProjectCover({ project }: { project: Project }) {
@@ -191,9 +229,7 @@ export default function ProjectCover({ project }: { project: Project }) {
             </div>
 
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                <span className="truncate font-mono text-[10px] tracking-wide text-white/60">
-                    {domainOf(project.website)}
-                </span>
+                <span className="truncate font-mono text-[10px] tracking-wide text-white/60">{sourceOf(project)}</span>
             </div>
         </div>
     );

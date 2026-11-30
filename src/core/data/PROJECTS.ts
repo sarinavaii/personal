@@ -1,11 +1,22 @@
-export type ProjectId = "empire-club" | "deadinv" | "platin" | "bonyad-maskan" | "rasad" | "meymed" | "cyberno-club";
+export type ProjectId =
+    | "empire-club"
+    | "deadinv"
+    | "platin"
+    | "bonyad-maskan"
+    | "rasad"
+    | "meymed"
+    | "bordar-plus"
+    | "cyberno-club"
+    | "eskan-iran"
+    | "mazpaper";
 
 export type Project = {
     id: ProjectId;
     title: string;
     category: string;
     description: string;
-    website: string;
+    /** Omitted for private or NDA work that has no public destination. */
+    website?: string;
     gallery: string[];
 };
 
@@ -72,6 +83,31 @@ export const PROJECTS: Project[] = [
             "/images/projects/meymed/meymed (2).webp",
             "/images/projects/meymed/meymed (3).webp",
         ],
+    },
+    {
+        id: "mazpaper",
+        title: "MazPaper",
+        category: "BI dashboard",
+        description:
+            "Built the management BI dashboard for Mazandaran Wood and Paper Industries (MazPaper) — production, sales, wood supply and inventory, and downtime analysis on one screen.",
+        gallery: [],
+    },
+    {
+        id: "eskan-iran",
+        title: "Eskan Iran",
+        category: "BI dashboard",
+        description:
+            "Built a management BI dashboard for Eskan Iran, a housing and construction group — consolidated reporting on projects and operations.",
+        gallery: [],
+    },
+    {
+        id: "bordar-plus",
+        title: "Bordar Plus",
+        category: "Construction website",
+        description:
+            "Built the marketing site for Bordar Plus, a construction and infrastructure contractor — services, project case studies, client proof, and solutions, delivered as a multi-page Next.js build.",
+        website: "https://bordar-web.vercel.app/",
+        gallery: [],
     },
     {
         id: "cyberno-club",

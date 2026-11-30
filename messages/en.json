@@ -78,7 +78,7 @@
         "work": {
             "eyebrow": "Selected work",
             "title": "Projects",
-            "description": "A selection of public work from 40+ shipped projects — nationwide platforms, private BI dashboards, and e-commerce builds.",
+            "description": "A selection of work from 40+ shipped projects — nationwide platforms, private BI dashboards, and e-commerce builds.",
             "view-all": "All projects"
         },
         "blogs": {
@@ -289,9 +289,9 @@
     "projects": {
         "eyebrow": "Portfolio",
         "title": "Selected projects",
-        "description": "Over the years I’ve helped build 40+ projects — nationwide platforms, private BI dashboards, and public-facing products. The selection below is public; the rest are private or under NDA.",
+        "description": "Over the years I’ve helped build 40+ projects — nationwide platforms, private BI dashboards, and public-facing products. Some of the work below is public; the rest is private or under NDA.",
         "focus": ["Nationwide platforms", "BI dashboards", "E-commerce", "Public sector"],
-        "count-label": "public projects",
+        "count-label": "selected projects",
         "private-note": "Additional work is private or under NDA and can be discussed on request.",
         "period": "2021 — Present"
     },
@@ -351,7 +351,7 @@
         },
         "pages": {
             "blog": "Hands-on notes on React, Next.js, modern CSS, and front-end performance from a senior front-end developer with 40+ shipped projects.",
-            "projects": "Seven public front-end case studies — customer portals, e-commerce, national public services, and executive BI dashboards — from 40+ shipped projects.",
+            "projects": "Ten front-end case studies — customer portals, e-commerce, national public services, and executive BI dashboards — from 40+ shipped projects.",
             "contact": "Start a conversation about front-end work — React and Next.js consulting, product delivery, or a quick question. Email, LinkedIn, or Telegram."
         }
     },
@@ -365,6 +365,7 @@
         "view-gallery": "View gallery",
         "open-website": "Open live website",
         "gallery": "Gallery",
+        "private": "Private work",
         "live-website": "Live Website"
     }
 }
