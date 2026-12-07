@@ -20,6 +20,8 @@ export default defineConfig({
                             feedbackDuration: 2000,
                         }),
                     ],
+                    // :focus-visible reveal is handled in globals.css so keyboard users
+                    // can reach the copy button (hover-only by default).
                 },
             ],
         ],

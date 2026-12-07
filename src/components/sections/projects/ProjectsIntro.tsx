@@ -7,7 +7,7 @@ const ProjectsIntro = () => {
 
     return (
         <section className="border-b border-border">
-            <div className="container-page py-16 lg:py-24">
+            <div className="container-page py-10 lg:py-14">
                 <p className="eyebrow">{translate("eyebrow")}</p>
                 <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-strong sm:text-5xl">
                     {translate("title")}

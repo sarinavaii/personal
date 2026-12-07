@@ -51,8 +51,9 @@ Add an article as `content/blog/<slug>.mdx` with `title`, `description`,
 `date`, and optional `tags`. Velite regenerates the typed `posts` collection on
 `pnpm dev` and `pnpm build`.
 
-Project cards read from `src/core/data/PROJECTS.ts`. Add a `cover` path (or rely
-on the first gallery image) to control the card thumbnail.
+Project cards read from `src/core/data/PROJECTS.ts`. Cards use the generated
+`ProjectCover` motif for all projects for consistency (7/10 have no gallery).
+Where `gallery` is set, images render only inside `/projects/[slug]` detail pages.
 
 ## Theme
 

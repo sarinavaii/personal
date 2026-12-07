@@ -3,6 +3,7 @@ import { IconArrowLeft, IconChevronRight } from "@tabler/icons-react";
 
 import Badge from "@ui/Badge";
 import Prose from "@ui/Prose";
+import TableOfContents from "@sections/blog/TableOfContents";
 import { formatDate, t } from "@lib/i18n";
 
 type BlogPost = {
@@ -24,13 +25,16 @@ type Props = {
 const BlogDetailsTemplate = ({ post, prevPost, nextPost }: Props) => {
     const translate = t("home.blogs");
     const pages = t("pages");
+    const words = post.content.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.round(words / 200));
 
     return (
         <article className="container-page py-10 lg:py-16">
-            <div className="mx-auto max-w-3xl">
+            <div className="mx-auto max-w-5xl xl:grid xl:grid-cols-[minmax(0,68ch)_12rem] xl:justify-center xl:gap-12">
+                <div className="mx-auto w-full max-w-[68ch] min-w-0">
                 <nav
                     aria-label="Breadcrumb"
-                    className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-faint"
+                    className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-faint"
                 >
                     <Link href="/" className="transition-colors hover:text-foreground">
                         {pages("home")}
@@ -50,18 +54,30 @@ const BlogDetailsTemplate = ({ post, prevPost, nextPost }: Props) => {
                     <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{post.description}</p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                        <span className="text-sm text-muted">By {`Salar Sari Navaii`}</span>
+                        <span className="h-3 w-px bg-border" aria-hidden />
                         <time
                             dateTime={post.date}
-                            className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint"
+                            className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint"
                         >
                             {formatDate(post.date, { year: "numeric", month: "long", day: "numeric" })}
                         </time>
+                        <span className="h-3 w-px bg-border" aria-hidden />
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                            {minutes} min read
+                        </span>
                         {post.tags.length > 0 ? (
                             <>
                                 <span className="h-3 w-px bg-border" aria-hidden />
                                 <div className="flex flex-wrap gap-2">
                                     {post.tags.map((tag) => (
-                                        <Badge key={tag}>{tag}</Badge>
+                                        <Link
+                                            key={tag}
+                                            href={`/blog?tag=${encodeURIComponent(tag)}`}
+                                            className="rounded-full transition-colors hover:border-border-strong"
+                                        >
+                                            <Badge>{tag}</Badge>
+                                        </Link>
                                     ))}
                                 </div>
                             </>
@@ -102,7 +118,7 @@ const BlogDetailsTemplate = ({ post, prevPost, nextPost }: Props) => {
                 <div className="mt-8">
                     <Link
                         href="/blog"
-                        className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+                        className="group inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
                     >
                         <IconArrowLeft
                             size={14}
@@ -112,6 +128,18 @@ const BlogDetailsTemplate = ({ post, prevPost, nextPost }: Props) => {
                         {translate("back")}
                     </Link>
                 </div>
+
+                <div className="mt-8 rounded-xl border border-border bg-surface p-6 text-center">
+                    <p className="text-sm font-medium text-strong">Have a dashboard or front-end problem worth solving?</p>
+                    <Link
+                        href="/contact"
+                        className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm text-accent hover:underline"
+                    >
+                        Get in touch →
+                    </Link>
+                </div>
+                </div>
+                <TableOfContents />
             </div>
         </article>
     );

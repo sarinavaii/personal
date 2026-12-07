@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconArrowUpRight, IconRss } from "@tabler/icons-react";
+import { IconArrowUpRight, IconFileText, IconRss } from "@tabler/icons-react";
 
 import LogoMark from "@ui/LogoMark";
 import { CONTACT_ICONS, type ContactItem } from "@core/data/CONTACT";
@@ -37,7 +37,7 @@ const Footer = () => {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        className="text-sm text-muted transition-colors hover:text-foreground"
+                                        className="inline-flex min-h-[44px] items-center text-sm text-muted transition-colors hover:text-foreground"
                                     >
                                         {pages(link.key)}
                                     </Link>
@@ -58,7 +58,7 @@ const Footer = () => {
                                             href={href}
                                             target={href.startsWith("http") ? "_blank" : undefined}
                                             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                            className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+                                            className="group inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
                                         >
                                             <Icon size={15} aria-hidden />
                                             {label}
@@ -71,6 +71,16 @@ const Footer = () => {
                                     </li>
                                 );
                             })}
+                            <li>
+                                <a
+                                    href="/cv.pdf"
+                                    download
+                                    className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+                                >
+                                    <IconFileText size={15} aria-hidden />
+                                    {translate("footer.cv")}
+                                </a>
+                            </li>
                             <li>
                                 <Link
                                     href="/feed.xml"

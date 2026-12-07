@@ -23,6 +23,23 @@ const Header = () => {
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") setOpen(false);
+            if (event.key === "Tab") {
+                const root = document.getElementById("mobile-navigation");
+                if (!root) return;
+                const focusable = Array.from(
+                    root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+                ).filter((el) => el.offsetParent !== null);
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
         };
 
         const previousOverflow = document.body.style.overflow;
@@ -35,12 +52,18 @@ const Header = () => {
         };
         desktop.addEventListener("change", onDesktop);
 
+        const root = document.getElementById("mobile-navigation");
+        const firstLink = root?.querySelector<HTMLElement>("a[href]");
+        const prevActive = document.activeElement as HTMLElement | null;
+        firstLink?.focus();
+
         return () => {
             document.body.style.overflow = previousOverflow;
             document.removeEventListener("keydown", onKeyDown);
             desktop.removeEventListener("change", onDesktop);
+            prevActive?.focus?.();
         };
-    }, [open]);
+    }, [open ]);
 
     const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -79,17 +102,19 @@ const Header = () => {
 
                     <div className="flex items-center gap-2">
                         <ThemeToggle />
-                        <ButtonLink href="/contact" className="hidden h-9 px-3.5 sm:inline-flex">
-                            Let&apos;s talk
-                            <IconArrowUpRight size={14} aria-hidden />
-                        </ButtonLink>
+                        {pathname !== "/contact" ? (
+                            <ButtonLink href="/contact" className="hidden h-9 px-3.5 sm:inline-flex">
+                                Let&apos;s talk
+                                <IconArrowUpRight size={14} aria-hidden />
+                            </ButtonLink>
+                        ) : null}
                         <button
                             type="button"
                             onClick={() => setOpen((value) => !value)}
                             aria-expanded={open}
                             aria-controls="mobile-navigation"
                             aria-label={open ? "Close menu" : "Open menu"}
-                            className="grid size-9 place-items-center rounded-md border border-border text-muted transition-[color,background-color,border-color,transform] duration-200 hover:border-border-strong hover:bg-surface hover:text-foreground active:scale-95 md:hidden"
+                            className="grid size-9 min-h-[40px] min-w-[40px] place-items-center rounded-md border border-border text-muted transition-[color,background-color,border-color,transform] duration-200 hover:border-border-strong hover:bg-surface hover:text-foreground active:scale-95 md:hidden"
                         >
                             <span className="relative grid size-4 place-items-center" aria-hidden>
                                 <IconMenu2
@@ -133,7 +158,7 @@ const Header = () => {
                             aria-current={isActive(link.href) ? "page" : undefined}
                             style={{ transitionDelay: open ? `${60 + index * 35}ms` : "0ms" }}
                             className={cn(
-                                "group/link flex items-center justify-between rounded-md px-3 py-3 text-lg font-medium transition-[opacity,transform,background-color,color] duration-300 ease-out",
+                                "group/link flex min-h-[44px] items-center justify-between rounded-md px-3 py-3 text-lg font-medium transition-[opacity,transform,background-color,color] duration-300 ease-out",
                                 open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
                                 isActive(link.href)
                                     ? "bg-surface text-strong"

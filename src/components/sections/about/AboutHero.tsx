@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowDown, IconMapPin } from "@tabler/icons-react";
+import { IconArrowDown, IconFileText, IconMapPin } from "@tabler/icons-react";
 
 import ButtonLink from "@ui/ButtonLink";
 import { CONTACT_ICONS, type ContactItem } from "@core/data/CONTACT";
@@ -35,6 +35,7 @@ const AboutHero = () => {
                     <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted">
                         <p>{translate("intro-1")}</p>
                         <p>{translate("intro-2")}</p>
+                        <p className="text-faint">{translate("intro-3")}</p>
                     </div>
 
                     <div className="mt-8 flex flex-wrap gap-3">
@@ -44,6 +45,10 @@ const AboutHero = () => {
                         </ButtonLink>
                         <ButtonLink href="/contact" variant="secondary">
                             {translate("cta-contact")}
+                        </ButtonLink>
+                        <ButtonLink href="/cv.pdf" download variant="secondary">
+                            <IconFileText size={15} aria-hidden />
+                            {translate("cta-cv")}
                         </ButtonLink>
                     </div>
 
@@ -66,7 +71,7 @@ const AboutHero = () => {
                                         target={href.startsWith("http") ? "_blank" : undefined}
                                         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                                         aria-label={label}
-                                        className="grid size-8 place-items-center rounded-md text-faint transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground"
+                                        className="grid size-8 min-h-[40px] min-w-[40px] place-items-center rounded-md text-faint transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground"
                                     >
                                         <Icon size={16} aria-hidden />
                                     </Link>
@@ -92,7 +97,7 @@ const AboutHero = () => {
                             className="relative aspect-square w-full object-cover"
                         />
                         <div className="absolute inset-x-4 bottom-4 rounded-lg border border-white/10 bg-black/65 p-4 backdrop-blur-md">
-                            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/55">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
                                 {translate("based")}
                             </p>
                             <p className="mt-1 text-sm font-medium text-white">{translate("based-value")}</p>
@@ -105,15 +110,15 @@ const AboutHero = () => {
                                 key={fact.label}
                                 className="rounded-lg border border-border bg-surface px-3 py-4 text-center"
                             >
-                                <dd className="text-xl font-semibold tracking-tight text-strong">{fact.value}</dd>
-                                <dt className="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-faint">
+                                <dt className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
                                     {fact.label}
                                 </dt>
+                                <dd className="mt-1 text-xl font-semibold tracking-tight text-strong">{fact.value}</dd>
                             </div>
                         ))}
                     </dl>
 
-                    <p className="mt-3 text-center font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-faint">
+                    <p className="mt-3 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-faint">
                         {translate("facts-note")}
                     </p>
                 </div>

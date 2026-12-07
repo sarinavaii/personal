@@ -1,6 +1,7 @@
 # Design review — implementation backlog
 
-Status: **analysis only, nothing implemented yet.**
+Status: **pass 2 implemented 2026-12-05 (build + lint clean).**
+Remaining: PROJECTS description polish, full token sweep of hardcoded colors, CV file.
 
 Source: `/impeccable critique` run on 2026-11-25 against `src/app/page.tsx` (whole site),
 plus a detector scan and CDP screenshots at 1440×900 and 390×844, dark and light.
@@ -60,9 +61,11 @@ The floor is copy and proof, not craft.
 **Files:** `src/core/data/PROJECTS.ts`, `src/components/sections/projects/ProjectCard.tsx`,
 `src/components/sections/home/FeaturedWork.tsx`, `src/components/ui/ProjectCover.tsx`
 
-- [ ] Use `project.gallery[0]` as the card cover wherever a gallery exists; keep the generated
-      motif only as the fallback for projects without screenshots. The real screenshots are
-      currently one modal click deep behind a "Gallery (4)" pill.
+- [ ] ~~Use `project.gallery[0]` as the card cover wherever a gallery exists; keep the generated
+      motif only as the fallback for projects without screenshots.~~ **Dropped 2026-12-05:**
+      7/10 projects have `gallery: []` (mostly NDA/internal BI), so photo covers would make
+      3 photo cards + 7 motif cards inconsistent. Decision: keep `ProjectCover` motif for all
+      cards; surface galleries only inside `/projects/[slug]` detail pages.
 - [ ] Give each project one evidence line: role, stack, and one outcome
       (e.g. "Membership renewals + ticket checkout · Next.js · ~1.2s LCP").
 - [ ] Rewrite `PROJECTS.ts` descriptions from process ("Built X", "Frontend work on Y") to
@@ -145,9 +148,11 @@ The floor is copy and proof, not craft.
       README documents dark code blocks as intentional. Keep that decision, but at least give the
       slab a treatment that reads as deliberate on white (slightly rounded inset, `border-strong`,
       or a `--surface` frame) instead of a floating black rectangle.
-- [ ] `README.md` says a project `cover` path or "the first gallery image" controls the card
+- [x] ~~`README.md` says a project `cover` path or "the first gallery image" controls the card
       thumbnail; `ProjectCard`/`FeaturedWork` render `ProjectCover`'s generated motif instead and
-      `Project` has no `cover` field. Either implement it (see P1 — Proof) or correct the README.
+      `Project` has no `cover` field. Either implement it (see P1 — Proof) or correct the README.~~
+      **Fixed 2026-12-05:** corrected README to document motif-for-all; galleries render only
+      on detail pages.
 - [ ] The hero terminal collapses to `#fafafa` on `#fff` with a `#e5e5e5` border — the conceit
       disappears. Add `border-strong` + a faint inset shadow in light.
 - [ ] `.site-glow` becomes a cyan smudge on white; halve it or drop it in light.

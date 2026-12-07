@@ -5,9 +5,9 @@ const HomeTemplate = () => {
         <>
             <Hero />
             <FeaturedWork />
-            <TechStack />
             <LatestPosts />
-            <About />
+            <About compact />
+            <TechStack />
             <ContactCTA />
         </>
     );

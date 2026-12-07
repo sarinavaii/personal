@@ -30,6 +30,7 @@ type AboutProps = {
     title?: string;
     description?: string;
     showMoreLink?: boolean;
+    compact?: boolean;
 };
 
 const EXPERIENCE_KEYS = ["cyberno", "overc", "dornica", "platin"] as const;
@@ -41,7 +42,7 @@ const EXPERIENCE_IMAGES: Record<(typeof EXPERIENCE_KEYS)[number], string> = {
     platin: "/images/platin.jpg",
 };
 
-const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutProps) => {
+const About = ({ id, eyebrow, title, description, showMoreLink = true, compact = false }: AboutProps) => {
     const translate = t("home.about");
     const [tab, setTab] = useState<"experience" | "education">("experience");
     const educationItems = translate.raw<EducationItem[]>("educationItems");
@@ -51,6 +52,7 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
         { id: "experience", label: translate("experience") },
         { id: "education", label: translate("education") },
     ] as const;
+    const visibleKeys = compact ? EXPERIENCE_KEYS.slice(0, 2) : EXPERIENCE_KEYS;
 
     return (
         <section id={id} className="scroll-mt-24 border-b border-border">
@@ -80,6 +82,19 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                         role="tablist"
                         aria-label={resolvedTitle}
                         className="mt-8 flex w-fit rounded-lg border border-border bg-surface p-1"
+                        onKeyDown={(event) => {
+                            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                            event.preventDefault();
+                            setTab((current) =>
+                                event.key === "ArrowRight"
+                                    ? current === "experience"
+                                        ? "education"
+                                        : "experience"
+                                    : current === "experience"
+                                      ? "education"
+                                      : "experience",
+                            );
+                        }}
                     >
                         {tabs.map((item) => (
                             <button
@@ -90,6 +105,7 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                                 aria-selected={tab === item.id}
                                 aria-controls={`about-panel-${item.id}`}
                                 onClick={() => setTab(item.id)}
+                                tabIndex={tab === item.id ? 0 : -1}
                                 className={cn(
                                     "rounded-md px-4 py-2 text-sm font-medium transition-all duration-200",
                                     tab === item.id ? "bg-background text-strong" : "text-muted hover:text-foreground",
@@ -110,7 +126,7 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                             aria-labelledby="about-tab-experience"
                             className="tab-panel relative"
                         >
-                            {EXPERIENCE_KEYS.map((key) => {
+                            {visibleKeys.map((key) => {
                                 const entry = translate.raw<ExperienceEntry>(key);
 
                                 return (
@@ -123,9 +139,9 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                                             <Image
                                                 src={EXPERIENCE_IMAGES[key]}
                                                 alt=""
-                                                width={28}
-                                                height={28}
-                                                className="size-7 rounded-md border border-border object-cover"
+                                                width={32}
+                                                height={32}
+                                                className="size-8 shrink-0 rounded-md border border-border object-cover"
                                             />
                                             <h3 className="font-medium text-strong">{entry.company}</h3>
                                             <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">

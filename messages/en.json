@@ -22,18 +22,20 @@
             "front-end architecture"
         ],
         "hero": {
-            "availability": "Available for select projects",
+            "availability": "Full-time at Cyberno · open to select projects",
             "title": "Front-end systems for products that can’t afford to feel slow.",
             "intro-1": "I’m Salar, a senior front-end developer based in Sari, Iran. Over the past five years I’ve shipped 40+ projects, moving from marketing sites to leading front-end work on nationwide platforms, executive BI dashboards, and e-commerce products.",
             "intro-2": "My work sits where design, data, and performance meet: turning dense requirements into interfaces that feel simple, stay responsive under real data, and hold up in production. I care about design systems, accessibility, and the last 10% that makes a product feel finished.",
+            "intro-3": "A note on AI tooling: I use assistants like Claude to move faster, with senior-level review on every line that ships.",
             "location": "Sari, Iran",
             "role": "Senior Front-End Developer at Cyberno",
             "cta-experience": "See experience",
             "cta-contact": "Get in touch",
+            "cta-cv": "Download CV",
             "facts": [
                 { "value": "40+", "label": "Projects shipped" },
                 { "value": "4", "label": "Companies shipped with" },
-                { "value": "3", "label": "Product areas" }
+                { "value": "5+", "label": "Years shipping" }
             ],
             "facts-note": "Includes private client work and projects under NDA.",
             "based": "Based in",
@@ -59,18 +61,18 @@
                 {
                     "name": "Arsham Jafarian",
                     "role": "Lead Product Designer",
-                    "quote": "Besides his extraordinary talents and skills, both in the management and front-end, Salar is just the SWEETEST guy ever, who can fit very well even in the worst teams, but put him in a great environment and he will nail every impossible task that you can think about."
+                    "quote": "Besides his extraordinary talents and skills, both in the management and front-end, Salar fits in well with any team — put him in a great environment and he will nail every impossible task that you can think about."
                 }
             ]
         }
     },
     "home": {
         "hero": {
-            "status": "Available for select projects",
-            "tagline-1": "Crafting code",
-            "tagline-2": "with a taste of experience",
-            "description": "Hi, I’m Salar — a Senior Front-End Developer. I used to write code; now I mostly tell Claude what to write and review its work — patiently waiting for the day it stops needing me to do even that.",
-            "location": "Remote · Senior Front-end Developer",
+            "status": "Full-time at Cyberno · open to select projects",
+            "tagline-1": "Front-end systems",
+            "tagline-2": "for products that can’t afford to feel slow.",
+            "description": "I build fast, accessible interfaces for data-heavy products — 40+ shipped over five years, including a national executive BI dashboard that loads in under 2 seconds.",
+            "location": "Sari, Iran · Working globally",
             "stack": "React · Next.js · TypeScript",
             "cta-projects": "View projects",
             "cta-articles": "Read articles"
@@ -102,104 +104,20 @@
         "techStack": {
             "eyebrow": "Toolbox",
             "title": "Technical skills",
-            "description": "The languages, frameworks, and practices I reach for when building production interfaces.",
+            "description": "The practices I reach for when building production interfaces.",
             "categories": [
                 {
-                    "id": "languages",
-                    "title": "Languages",
+                    "id": "practices",
+                    "title": "Practices",
                     "items": [
-                        { "id": "javascript", "label": "JavaScript (ES6+)" },
-                        { "id": "typescript", "label": "TypeScript" },
-                        { "id": "html5", "label": "HTML5" },
-                        { "id": "css3", "label": "CSS3" },
-                        { "id": "scss", "label": "SCSS" }
-                    ]
-                },
-                {
-                    "id": "frameworks",
-                    "title": "Frameworks & Libraries",
-                    "items": [
-                        { "id": "react", "label": "React" },
-                        { "id": "nextjs", "label": "Next.js" },
-                        { "id": "tailwind", "label": "Tailwind" },
-                        { "id": "mantine", "label": "Mantine" },
-                        { "id": "tanstack-query", "label": "TanStack Query" },
-                        { "id": "zustand", "label": "Zustand" },
-                        { "id": "react-hook-form", "label": "React Hook Form" },
-                        { "id": "zod", "label": "Zod" }
-                    ]
-                },
-                {
-                    "id": "data-viz",
-                    "title": "Data Visualization",
-                    "items": [
-                        { "id": "recharts", "label": "Recharts" },
-                        { "id": "highcharts", "label": "Highcharts" },
-                        { "id": "multi-source-charts", "label": "Multi-source charts" },
-                        { "id": "realtime-rendering", "label": "Real-time rendering" }
-                    ]
-                },
-                {
-                    "id": "tools",
-                    "title": "Tools & Platforms",
-                    "items": [
-                        { "id": "git", "label": "Git" },
-                        { "id": "eslint", "label": "ESLint" },
-                        { "id": "husky", "label": "Husky" },
-                        { "id": "prettier", "label": "Prettier" },
-                        { "id": "rest-apis", "label": "REST APIs" },
-                        { "id": "graphql", "label": "GraphQL" },
-                        { "id": "cicd", "label": "CI/CD" },
-                        { "id": "agile-scrum", "label": "Agile / Scrum" }
-                    ]
-                },
-                {
-                    "id": "testing",
-                    "title": "Testing & Quality",
-                    "items": [
-                        { "id": "jest", "label": "Jest" },
-                        { "id": "cypress", "label": "Cypress" },
-                        { "id": "react-testing-library", "label": "React Testing Library" },
-                        { "id": "cross-browser", "label": "Cross-browser compatibility" }
-                    ]
-                },
-                {
-                    "id": "performance",
-                    "title": "Performance",
-                    "items": [
-                        { "id": "ssr-ssg", "label": "SSR / SSG" },
-                        { "id": "code-splitting", "label": "Code splitting" },
-                        { "id": "lazy-loading", "label": "Lazy loading" },
-                        { "id": "performance-budgets", "label": "Performance budgets" },
-                        { "id": "core-web-vitals", "label": "Core Web Vitals" }
-                    ]
-                },
-                {
-                    "id": "i18n",
-                    "title": "Internationalization",
-                    "items": [
-                        { "id": "next-intl", "label": "next-intl" },
-                        { "id": "i18next", "label": "i18next" },
-                        { "id": "rtl-support", "label": "RTL support" },
-                        { "id": "multi-locale", "label": "Multi-locale content" }
-                    ]
-                },
-                {
-                    "id": "design",
-                    "title": "Design & Accessibility",
-                    "items": [
-                        { "id": "wcag", "label": "WCAG" },
-                        { "id": "component-driven-design", "label": "Component-driven design" },
-                        { "id": "figma", "label": "Figma" },
-                        { "id": "ui-ux", "label": "UI/UX principles" }
-                    ]
-                },
-                {
-                    "id": "legacy",
-                    "title": "Legacy",
-                    "items": [
-                        { "id": "bootstrap", "label": "Bootstrap" },
-                        { "id": "jquery", "label": "jQuery" }
+                        { "id": "design-systems", "label": "Design systems" },
+                        { "id": "core-web-vitals", "label": "Core Web Vitals" },
+                        { "id": "data-viz", "label": "Data visualization" },
+                        { "id": "i18n", "label": "i18n & RTL" },
+                        { "id": "a11y", "label": "Accessibility" },
+                        { "id": "ssr", "label": "SSR / SSG" },
+                        { "id": "libraries", "label": "Component libraries" },
+                        { "id": "mentoring", "label": "Mentoring" }
                     ]
                 }
             ]
@@ -207,7 +125,7 @@
         "about": {
             "eyebrow": "Background",
             "title": "About me",
-            "description": "A front-end lead with 40+ shipped projects across dashboards, platforms, and customer-facing products.",
+            "description": "A senior front-end developer with 40+ shipped projects across dashboards, platforms, and customer-facing products.",
             "more": "More about me",
             "experience": "Experience",
             "education": "Education",
@@ -298,7 +216,7 @@
     "contact": {
         "eyebrow": "Contact",
         "intro-heading": "Interested in collaborating or have a project in mind?",
-        "intro-description": "Whether you want to discuss frontend web development, need advice on building scalable React/Next.js applications, or simply want to say hello, feel free to reach out through any of the contact methods below. I look forward to connecting with you!",
+        "intro-description": "Have a dashboard, product, or front-end problem worth solving? I’m open to select collaborations — email, LinkedIn, or Telegram works best.",
         "items": [
             {
                 "id": "email",
@@ -359,13 +277,24 @@
         "copyright": "© 2026 Salar Sari Navaii. All rights reserved.",
         "pages": "Pages",
         "elsewhere": "Elsewhere",
-        "rss": "RSS"
+        "rss": "RSS",
+        "cv": "Download CV (PDF)"
     },
     "project-card": {
-        "view-gallery": "View gallery",
+        "open-project": "View project — ",
         "open-website": "Open live website",
-        "gallery": "Gallery",
         "private": "Private work",
         "live-website": "Live Website"
+    },
+    "project-details": {
+        "back": "All projects",
+        "role-label": "Role",
+        "stack-label": "Stack",
+        "outcomes-label": "What it delivered",
+        "screenshots-label": "Screenshots",
+        "visit-site": "Visit live site",
+        "private-note": "This project is private or under NDA — details available on request.",
+        "next-project": "Next project",
+        "prev-project": "Previous project"
     }
 }

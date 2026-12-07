@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@lib/posts";
+import { PROJECTS } from "@core/data/PROJECTS";
 import { absoluteUrl } from "@lib/site";
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -37,6 +38,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
             (post): SitemapEntry => ({
                 url: absoluteUrl(`/blog/${post.slug}`),
                 lastModified: new Date(post.date),
+                changeFrequency: "monthly",
+                priority: 0.6,
+            }),
+        ),
+        ...PROJECTS.map(
+            (project): SitemapEntry => ({
+                url: absoluteUrl(`/projects/${project.id}`),
+                lastModified: buildTime,
                 changeFrequency: "monthly",
                 priority: 0.6,
             }),

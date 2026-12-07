@@ -1,5 +1,4 @@
 import SectionHeading from "@ui/SectionHeading";
-import { cn } from "@core/utils";
 import { t } from "@lib/i18n";
 import { TECH_STACK_ICONS } from "./tech-stack.icons";
 
@@ -22,11 +21,7 @@ const TechChip = ({ id, label }: TechStackItem) => {
             {config ? (
                 <config.Icon
                     size={14}
-                    className={cn(
-                        "shrink-0 opacity-90 transition-[opacity,transform] duration-300 group-hover/chip:scale-110 group-hover/chip:opacity-100",
-                        config.className,
-                    )}
-                    style={config.color ? { color: config.color } : undefined}
+                    className="shrink-0 opacity-90 transition-[opacity,transform] duration-300 group-hover/chip:scale-110 group-hover/chip:opacity-100"
                     aria-hidden
                 />
             ) : null}
@@ -53,7 +48,7 @@ const TechStack = () => {
                     {categories.map((category) => (
                         <div key={category.id} className="rounded-xl border border-border bg-surface p-5">
                             <div className="flex items-center justify-between gap-3">
-                                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+                                <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-faint">
                                     {category.title}
                                 </h3>
                                 <span className="font-mono text-[10px] text-faint">
