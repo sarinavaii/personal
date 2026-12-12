@@ -70,6 +70,18 @@ const THEMES: Record<ProjectId, CoverTheme> = {
         motif: "rings",
         mark: "CC",
     },
+    donget: {
+        background: "radial-gradient(120% 120% at 80% 0%, #052e22 0%, #071a14 56%, #040806 100%)",
+        accent: "#34d399",
+        motif: "diamond",
+        mark: "D",
+    },
+    ghestet: {
+        background: "linear-gradient(135deg, #0c1a2e 0%, #101d33 52%, #070b14 100%)",
+        accent: "#38bdf8",
+        motif: "bars",
+        mark: "Gh",
+    },
 };
 
 function Motif({ motif, accent }: { motif: MotifName; accent: string }) {

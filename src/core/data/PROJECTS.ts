@@ -8,7 +8,9 @@ export type ProjectId =
     | "bordar-plus"
     | "cyberno-club"
     | "eskan-iran"
-    | "mazpaper";
+    | "mazpaper"
+    | "donget"
+    | "ghestet";
 
 export type Project = {
     id: ProjectId;
@@ -117,6 +119,28 @@ export const PROJECTS: Project[] = [
             "Customer portal for Cyberno's cybersecurity products — a Persian, right-to-left account area covering registration and OTP sign-in, product serials, orders, support tickets, surveys, notifications, and documentation.",
         website: "https://cc.cyberno.ir/",
         gallery: [],
+    },
+    {
+        id: "donget",
+        title: "Donget",
+        category: "Expense splitter",
+        description:
+            "Personal expense-splitting app for Iranian friend groups and roommates — record a shared cost in seconds, split it five ways, and read who owes whom without doing arithmetic: zero-sum balances, suggested settlements, Jalali dates, and a full Persian RTL interface.",
+        website: "https://donget.salarsarinavaii.workers.dev/",
+        gallery: ["/images/projects/donget/donget (1).webp", "/images/projects/donget/donget (2).webp"],
+    },
+    {
+        id: "ghestet",
+        title: "Ghestet",
+        category: "Android app",
+        description:
+            "Offline-first Android app for tracking installments and cheques — what's due this month, overdue alerts, on-device reminders, a Jalali calendar and payoff forecasts, with backup/restore and optional cloud sync. The phone is the database.",
+        website: "https://github.com/sarinavaii/payment-reminder/releases",
+        gallery: [
+            "/images/projects/ghestet/ghestet (1).webp",
+            "/images/projects/ghestet/ghestet (2).webp",
+            "/images/projects/ghestet/ghestet (3).webp",
+        ],
     },
 ];
 
