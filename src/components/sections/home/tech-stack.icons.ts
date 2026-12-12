@@ -96,11 +96,4 @@ export const TECH_STACK_ICONS: Record<string, TechStackIconConfig> = {
     "ui-ux": { Icon: IconPalette, color: "#F472B6" },
     bootstrap: { Icon: IconBrandBootstrap, color: "#A78BFA" },
     jquery: { Icon: IconCode, color: "#38BDF8" },
-    "design-systems": { Icon: IconComponents },
-    "data-viz": { Icon: IconChartArea },
-    i18n: { Icon: IconLanguage },
-    a11y: { Icon: IconAccessible },
-    ssr: { Icon: IconBrandNextjs, className: "text-strong" },
-    libraries: { Icon: IconPackage },
-    mentoring: { Icon: IconDevices },
 };

@@ -8,10 +8,6 @@ type ButtonLinkProps = {
     variant?: "primary" | "secondary" | "ghost";
     className?: string;
     onClick?: () => void;
-    /** Hint the browser to download the target (e.g. the CV PDF) instead of navigating. */
-    download?: boolean | string;
-    /** Open the destination in a new tab (e.g. an external project website). */
-    external?: boolean;
 };
 
 const VARIANTS = {
@@ -20,13 +16,11 @@ const VARIANTS = {
     ghost: "text-muted hover:bg-surface hover:text-foreground",
 } as const;
 
-export default function ButtonLink({ href, children, variant = "primary", className, onClick, download, external }: ButtonLinkProps) {
+export default function ButtonLink({ href, children, variant = "primary", className, onClick }: ButtonLinkProps) {
     return (
         <Link
             href={href}
             onClick={onClick}
-            {...(download !== undefined ? { download } : {})}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={cn(
                 "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-all duration-200 active:scale-[0.98] hover:-translate-y-px",
                 VARIANTS[variant],

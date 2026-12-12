@@ -67,7 +67,7 @@ const Hero = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={label}
-                                        className="grid size-8 min-h-[40px] min-w-[40px] place-items-center rounded-md text-faint transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground"
+                                        className="grid size-8 place-items-center rounded-md text-faint transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground"
                                     >
                                         <Icon size={16} aria-hidden />
                                     </a>
@@ -80,7 +80,7 @@ const Hero = () => {
                 </div>
 
                 <div className="reveal reveal-2 min-w-0">
-                    <div className="w-full min-w-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-sm transition-colors hover:border-border-strong">
+                    <div className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong">
                         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
                             <span className="size-2.5 rounded-full bg-border-strong" aria-hidden />
                             <span className="size-2.5 rounded-full bg-border-strong" aria-hidden />
@@ -89,7 +89,7 @@ const Hero = () => {
                         </div>
 
                         <pre className="w-full overflow-x-auto px-5 py-6 font-mono text-[11.5px] leading-7 text-muted sm:text-[12.5px]">
-                            <code>
+                            <code aria-label="Developer profile code sample">
                                 <span className="block">
                                     <span className="text-accent">const</span>{" "}
                                     <span className="text-strong">developer</span> = {"{"}
