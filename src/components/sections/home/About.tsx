@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { IconArrowRight } from "@tabler/icons-react";
+import { IconArrowRight, IconDownload } from "@tabler/icons-react";
 
 import { cn } from "@core/utils";
 import { t } from "@lib/i18n";
@@ -75,6 +75,17 @@ const About = ({ id, eyebrow, title, description, showMoreLink = true }: AboutPr
                             />
                         </Link>
                     ) : null}
+
+                    <div className="mt-4">
+                        <a
+                            href="/resume.pdf"
+                            download="salarsarinavaii-resume.pdf"
+                            className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
+                        >
+                            {translate("resume")}
+                            <IconDownload size={14} aria-hidden />
+                        </a>
+                    </div>
 
                     <div
                         role="tablist"
